@@ -1,6 +1,6 @@
-# Arduino Dual DAC Experiment
+# Arduino Delay
 
-Controlling a pair of MCP4725 DACs from an Arduino without using the Arduino SDK.
+Delay using an Arduino and a MCP4725 DAC without using the Arduino SDK.
 
 ## Useful Commands
 
