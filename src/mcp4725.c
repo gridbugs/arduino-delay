@@ -1,11 +1,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "twi.h"
-
-#define ADDR0 0x60
-#define ADDR1 0x61
-
-#define COMMAND_UPDATE 64
+#include "mcp4725.h"
 
 static int set_value(uint8_t address, uint16_t value) {
   int error;
@@ -17,7 +13,7 @@ static int set_value(uint8_t address, uint16_t value) {
   if (error != 0) {
     return error;
   }
-  error = twi_transmit_data(COMMAND_UPDATE);
+  error = twi_transmit_data(MCP4725_COMMAND_UPDATE);
   if (error != 0) {
     return error;
   }
@@ -34,9 +30,9 @@ static int set_value(uint8_t address, uint16_t value) {
 }
 
 int dac0_set_value(uint16_t value) {
-  return set_value(ADDR0, value);
+  return set_value(MCP4725_ADDR0, value);
 }
 
 int dac1_set_value(uint16_t value) {
-  return set_value(ADDR1, value);
+  return set_value(MCP4725_ADDR1, value);
 }
