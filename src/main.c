@@ -133,8 +133,7 @@ int main(void) {
     twi_transmit_data_end();
     twi_transmit_data_start(0);
     if (is_delay_enabled()) {
-      uint16_t delay_u16 = (uint16_t)get_delay() + (uint16_t)get_cv();
-      delay = (uint8_t)(delay_u16 > 255 ? 255 : delay_u16);
+      delay = (uint16_t)get_delay() + (uint16_t)get_cv();
     } else {
       delay = 0;
     }
