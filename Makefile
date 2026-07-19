@@ -3,6 +3,7 @@ TARGET=main
 SRC_DIR=src
 SRC=$(wildcard $(SRC_DIR)/*.c)
 OBJ=$(SRC:.c=.o)
+HEADERS=$(wildcard $(SRC_DIR)/*.h)
 
 CC=avr-gcc
 STRIP=avr-strip
@@ -14,7 +15,7 @@ $(TARGET).elf: $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o $@
 	$(STRIP) $@
 
-%.o : %.c
+%.o : %.c $(HEADERS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 clean:
